@@ -1,0 +1,23 @@
+{
+  "name": "Spring Boot CRM Development Environment",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "21",
+      "installMaven": true
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    }
+  },
+
+  "forwardPorts": [
+    8080,
+    5173
+  ],
+
+  "postCreateCommand": "java -version && mvn -version && node -v && npm -v",
+
+  "remoteUser": "vscode"
+}
