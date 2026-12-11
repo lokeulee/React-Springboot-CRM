@@ -36,11 +36,15 @@ public class ContactController {
 
     @GetMapping("{id}")
     public ResponseEntity<Contact> findById(@PathVariable Long id) {
-        return ResponseEntity.ok(contactService.findContactById(id).orElse(null));
+        return contactService.findContactById(id)
+        .map(ResponseEntity::ok)
+        .orElse(ResponseEntity.notFound().build());
     }
 
     @PutMapping("{id}")
-    public ResponseEntity<Contact> saveContact(@RequestBody Contact contact) {
+    public ResponseEntity<Contact> saveContact(
+        @PathVariable Long id,
+        @RequestBody Contact contact) {
         return ResponseEntity.ok(contactService.saveContact(contact));
     }
 
