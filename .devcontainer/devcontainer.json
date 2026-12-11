@@ -1,6 +1,14 @@
 {
   "name": "Spring Boot CRM Development Environment",
-  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "app",
+  "runServices": [
+    "app",
+    "mysql"
+  ],
+
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
 
   "features": {
     "ghcr.io/devcontainers/features/java:1": {
