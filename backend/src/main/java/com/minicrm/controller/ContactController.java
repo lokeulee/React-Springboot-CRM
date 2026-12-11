@@ -9,39 +9,42 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.minicrm.contact.entity.Contact;
 import com.minicrm.service.ContactService;
 
+@RestController
+@RequestMapping("/api/contacts/")
 public class ContactController {
     private final ContactService contactService;
-    private static final String prefix = "/api/contacts/";
 
     public ContactController(ContactService contactService) {
         this.contactService = contactService;
     }
 
-    @PostMapping(prefix)
+    @PostMapping
     public ResponseEntity<Contact> createContact(@RequestBody Contact contact) {
         return ResponseEntity.ok(contactService.saveContact(contact));
     }
 
-    @GetMapping(prefix)
+    @GetMapping
     public ResponseEntity<List<Contact>> listAll() {
         return ResponseEntity.ok(contactService.listAll());
     }
 
-    @GetMapping(prefix + "{id}")
+    @GetMapping("{id}")
     public ResponseEntity<Contact> findById(@PathVariable Long id) {
         return ResponseEntity.ok(contactService.findContactById(id).orElse(null));
     }
 
-    @PutMapping(prefix + "{id}")
+    @PutMapping("{id}")
     public ResponseEntity<Contact> saveContact(@RequestBody Contact contact) {
         return ResponseEntity.ok(contactService.saveContact(contact));
     }
 
-    @DeleteMapping(prefix + "{id}")
+    @DeleteMapping("{id}")
     public ResponseEntity<Void> deleteById(@PathVariable Long id) {
         contactService.removeById(id);
         return ResponseEntity.noContent().build();
