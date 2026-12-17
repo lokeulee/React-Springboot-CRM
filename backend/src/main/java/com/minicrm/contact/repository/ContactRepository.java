@@ -1,4 +1,4 @@
-package com.minicrm.repository;
+package com.minicrm.contact.repository;
 
 import java.time.LocalDateTime;
 import java.util.List;

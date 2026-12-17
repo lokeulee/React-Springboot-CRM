@@ -1,4 +1,4 @@
-package com.minicrm.service;
+package com.minicrm.contact.service;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -7,7 +7,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 import com.minicrm.contact.entity.Contact;
-import com.minicrm.repository.ContactRepository;
+import com.minicrm.contact.repository.ContactRepository;
 
 @Service
 public class ContactService {

@@ -1,4 +1,4 @@
-package com.minicrm.controller;
+package com.minicrm.contact.controller;
 
 import java.util.List;
 
@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.minicrm.contact.entity.Contact;
-import com.minicrm.service.ContactService;
+import com.minicrm.contact.service.ContactService;
 
 @RestController
 @RequestMapping("/api/contacts/")
@@ -45,7 +45,22 @@ public class ContactController {
     public ResponseEntity<Contact> saveContact(
         @PathVariable Long id,
         @RequestBody Contact contact) {
-        return ResponseEntity.ok(contactService.saveContact(contact));
+            return contactService.findContactById(id)
+            .map(existing -> {
+                existing.setName(contact.getName());
+                existing.setEmail(contact.getEmail());
+                existing.setPhone(contact.getPhone());
+                existing.setAddress(contact.getAddress());
+                existing.setCity(contact.getCity());
+                existing.setState(contact.getState());
+                existing.setZip(contact.getZip());
+                existing.setCountry(contact.getCountry());
+            
+                return ResponseEntity.ok(
+                    contactService.saveContact(existing)
+                );
+            })
+            .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("{id}")
