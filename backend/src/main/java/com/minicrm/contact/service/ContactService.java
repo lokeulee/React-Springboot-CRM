@@ -10,6 +10,7 @@ import com.minicrm.contact.dto.ContactResponse;
 import com.minicrm.contact.dto.CreateContactRequest;
 import com.minicrm.contact.dto.UpdateContactRequest;
 import com.minicrm.contact.entity.Contact;
+import com.minicrm.contact.exception.ContactNotFoundException;
 import com.minicrm.contact.mapper.ContactMapper;
 import com.minicrm.contact.repository.ContactRepository;
 
@@ -43,7 +44,7 @@ public class ContactService {
     public ContactResponse updateContact(Long id, UpdateContactRequest request){
 
         Contact contact = contactRepository.findById(id)
-                    .orElseThrow(() -> new RuntimeException("Contact not found"));
+             .orElseThrow(() -> new ContactNotFoundException(id));
         ContactMapper.updateEntity(contact, request);
         LocalDateTime now = LocalDateTime.now();
         contact.setUpdatedAt(now);

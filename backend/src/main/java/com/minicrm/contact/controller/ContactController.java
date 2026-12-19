@@ -20,7 +20,7 @@ import com.minicrm.contact.service.ContactService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/contacts/")
+@RequestMapping("/api/contacts")
 public class ContactController {
     private final ContactService contactService;
 
@@ -48,16 +48,13 @@ public class ContactController {
     }
 
     @PutMapping("{id}")
-    public ResponseEntity<ContactResponse> saveContact(
+    public ResponseEntity<ContactResponse> updateContact(
         @PathVariable Long id,
-        @RequestBody UpdateContactRequest request) {
-            try {
-                return ResponseEntity.ok(
-                    contactService.updateContact(id, request)
-                );
-            } catch (RuntimeException e) {
-                return ResponseEntity.notFound().build();
-            }
+        @RequestBody UpdateContactRequest request
+    ) {
+        return ResponseEntity.ok(
+            contactService.updateContact(id, request)
+        );
     }
 
     @DeleteMapping("{id}")
