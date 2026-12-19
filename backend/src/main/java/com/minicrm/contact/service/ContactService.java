@@ -6,6 +6,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.minicrm.contact.dto.ContactResponse;
 import com.minicrm.contact.dto.CreateContactRequest;
 import com.minicrm.contact.dto.UpdateContactRequest;
 import com.minicrm.contact.entity.Contact;
@@ -21,44 +22,42 @@ public class ContactService {
         this.contactRepository = contactRepository;
     }
 
-    public List<Contact> listAll() {
-        return contactRepository.findAll();
+    public List<ContactResponse> listAll() {
+        return contactRepository.findAll()
+                .stream()
+                .map(ContactMapper::toResponse)
+                .toList();
     }
 
-    public Contact createContact(CreateContactRequest request) {
+    public ContactResponse createContact(CreateContactRequest request) {
         Contact contact = ContactMapper.toEntity(request);
         LocalDateTime now = LocalDateTime.now();
-        if (contact.getId() == null) {
-            contact.setCreatedAt(now);
-        }
+  
+        contact.setCreatedAt(now);
         contact.setUpdatedAt(now);
-        return contactRepository.save(contact);
+
+        Contact savedContact = contactRepository.save(contact);
+        return ContactMapper.toResponse(savedContact);
     }
 
-    public Contact updateContact(Long id, UpdateContactRequest request){
+    public ContactResponse updateContact(Long id, UpdateContactRequest request){
 
-        Contact contact = findContactById(id)
+        Contact contact = contactRepository.findById(id)
                     .orElseThrow(() -> new RuntimeException("Contact not found"));
         ContactMapper.updateEntity(contact, request);
         LocalDateTime now = LocalDateTime.now();
         contact.setUpdatedAt(now);
-        return contactRepository.save(contact);
+
+        Contact savedContact = contactRepository.save(contact);
+        return ContactMapper.toResponse(savedContact);
     }
 
-    public Optional<Contact> findContactById(Long id) {
-        return contactRepository.findById(id);
+    public Optional<ContactResponse> findContactById(Long id) {
+        return contactRepository.findById(id).map(ContactMapper::toResponse);
     }
 
     public void removeById(Long id) {
-        System.out.println("Received ID: " + id);
-
-        System.out.println("Exists before: "
-            + contactRepository.existsById(id));
-
         contactRepository.deleteById(id);
-
-        System.out.println("Exists after: "
-            + contactRepository.existsById(id));
     }
 
     public boolean hasId(Long id) {

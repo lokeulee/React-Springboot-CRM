@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.minicrm.contact.dto.ContactResponse;
 import com.minicrm.contact.dto.CreateContactRequest;
 import com.minicrm.contact.dto.UpdateContactRequest;
-import com.minicrm.contact.entity.Contact;
 import com.minicrm.contact.service.ContactService;
 
 import jakarta.validation.Valid;
@@ -29,26 +29,26 @@ public class ContactController {
     }
 
     @PostMapping
-    public ResponseEntity<Contact> createContact(
+    public ResponseEntity<ContactResponse> createContact(
         @Valid @RequestBody CreateContactRequest request
     ) {
         return ResponseEntity.ok(contactService.createContact(request));
     }
 
     @GetMapping
-    public ResponseEntity<List<Contact>> listAll() {
+    public ResponseEntity<List<ContactResponse>> listAll() {
         return ResponseEntity.ok(contactService.listAll());
     }
 
     @GetMapping("{id}")
-    public ResponseEntity<Contact> findById(@PathVariable Long id) {
+    public ResponseEntity<ContactResponse> findById(@PathVariable Long id) {
         return contactService.findContactById(id)
         .map(ResponseEntity::ok)
         .orElse(ResponseEntity.notFound().build());
     }
 
     @PutMapping("{id}")
-    public ResponseEntity<Contact> saveContact(
+    public ResponseEntity<ContactResponse> saveContact(
         @PathVariable Long id,
         @RequestBody UpdateContactRequest request) {
             try {
