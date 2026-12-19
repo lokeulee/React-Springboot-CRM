@@ -12,8 +12,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.minicrm.contact.dto.CreateContactRequest;
+import com.minicrm.contact.dto.UpdateContactRequest;
 import com.minicrm.contact.entity.Contact;
 import com.minicrm.contact.service.ContactService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/contacts/")
@@ -25,8 +29,10 @@ public class ContactController {
     }
 
     @PostMapping
-    public ResponseEntity<Contact> createContact(@RequestBody Contact contact) {
-        return ResponseEntity.ok(contactService.saveContact(contact));
+    public ResponseEntity<Contact> createContact(
+        @Valid @RequestBody CreateContactRequest request
+    ) {
+        return ResponseEntity.ok(contactService.createContact(request));
     }
 
     @GetMapping
@@ -44,23 +50,14 @@ public class ContactController {
     @PutMapping("{id}")
     public ResponseEntity<Contact> saveContact(
         @PathVariable Long id,
-        @RequestBody Contact contact) {
-            return contactService.findContactById(id)
-            .map(existing -> {
-                existing.setName(contact.getName());
-                existing.setEmail(contact.getEmail());
-                existing.setPhone(contact.getPhone());
-                existing.setAddress(contact.getAddress());
-                existing.setCity(contact.getCity());
-                existing.setState(contact.getState());
-                existing.setZip(contact.getZip());
-                existing.setCountry(contact.getCountry());
-            
+        @RequestBody UpdateContactRequest request) {
+            try {
                 return ResponseEntity.ok(
-                    contactService.saveContact(existing)
+                    contactService.updateContact(id, request)
                 );
-            })
-            .orElse(ResponseEntity.notFound().build());
+            } catch (RuntimeException e) {
+                return ResponseEntity.notFound().build();
+            }
     }
 
     @DeleteMapping("{id}")
