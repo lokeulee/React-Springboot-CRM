@@ -58,6 +58,10 @@ public class ContactService {
     }
 
     public void removeById(Long id) {
+        if (!contactRepository.existsById(id)) {
+            throw new ContactNotFoundException(id);
+        }
+    
         contactRepository.deleteById(id);
     }
 

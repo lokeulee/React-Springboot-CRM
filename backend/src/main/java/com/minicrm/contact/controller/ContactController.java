@@ -1,5 +1,6 @@
 package com.minicrm.contact.controller;
 
+import java.net.URI;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.minicrm.contact.dto.ContactResponse;
 import com.minicrm.contact.dto.CreateContactRequest;
@@ -32,7 +34,17 @@ public class ContactController {
     public ResponseEntity<ContactResponse> createContact(
         @Valid @RequestBody CreateContactRequest request
     ) {
-        return ResponseEntity.ok(contactService.createContact(request));
+        ContactResponse created = contactService.createContact(request);
+    
+        URI location = ServletUriComponentsBuilder
+            .fromCurrentRequest()
+            .path("{id}")
+            .buildAndExpand(created.getId())
+            .toUri();
+    
+        return ResponseEntity
+            .created(location)
+            .body(created);
     }
 
     @GetMapping
