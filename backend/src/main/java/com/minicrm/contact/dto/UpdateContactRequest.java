@@ -1,9 +1,22 @@
 package com.minicrm.contact.dto;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+
 public class UpdateContactRequest {
     
+    @NotBlank(message = "Name is required")
     private String name;
+
+    @Email(message = "Email must be valid")
     private String email;
+
+    @NotBlank(message = "Phone number is required")
+    @Pattern(
+        regexp = "^\\d{10}$",
+        message = "Phone number must be 10 digits"
+    )
     private String phone;
     private String address;
     private String city;

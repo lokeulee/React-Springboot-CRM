@@ -50,7 +50,7 @@ public class ContactController {
     @PutMapping("{id}")
     public ResponseEntity<ContactResponse> updateContact(
         @PathVariable Long id,
-        @RequestBody UpdateContactRequest request
+        @Valid @RequestBody UpdateContactRequest request
     ) {
         return ResponseEntity.ok(
             contactService.updateContact(id, request)
