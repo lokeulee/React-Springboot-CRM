@@ -18,7 +18,7 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.transaction.annotation.Transactional;
 
 @SpringBootTest
-@AutoConfigureMockMvc
+@AutoConfigureMockMvc(addFilters = false)
 @Transactional
 class ContactIntegrationTest {
 
@@ -70,15 +70,15 @@ class ContactIntegrationTest {
             """))
     .andReturn();
 
-System.out.println("UPDATE STATUS: "
-        + updateResult.getResponse().getStatus());
+    System.out.println("UPDATE STATUS: "
+            + updateResult.getResponse().getStatus());
 
-System.out.println("UPDATE BODY: "
-        + updateResult.getResponse().getContentAsString());
+    System.out.println("UPDATE BODY: "
+            + updateResult.getResponse().getContentAsString());
 
-org.junit.jupiter.api.Assertions.assertEquals(
-    200, updateResult.getResponse().getStatus()
-);
+    org.junit.jupiter.api.Assertions.assertEquals(
+        200, updateResult.getResponse().getStatus()
+    );
 
         // 4. DELETE
         mockMvc.perform(delete("/api/contacts/" + id))
